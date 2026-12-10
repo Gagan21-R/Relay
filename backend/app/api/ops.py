@@ -119,7 +119,7 @@ def route(from_zone: str, to_zone: str, vehicle: str | None = None, db: Session 
 # ---------------- outgoing communication ----------------
 @router.get("/communications/templates")
 def templates():
-    return {"templates": {k: {"fields": v["fields"], "english": v["en"], "languages": sorted(l for l in v if l != "fields")}
+    return {"templates": {k: {"fields": v["fields"], "english": v["en"], "languages": sorted(lang for lang in v if lang != "fields")}
                           for k, v in PUBLIC.items()},
             "languages": [{"code": k, "name": v["name"], "support": v.get("support"), "templates": v.get("templates")} for k, v in LANGUAGES.items()],
             "note": "Regional templates are machine-drafted and not validated by native speakers. Languages without one receive English."}

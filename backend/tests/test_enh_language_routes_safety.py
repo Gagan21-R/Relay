@@ -6,7 +6,8 @@ import pathlib
 import pytest
 
 from app.agents import intake
-from app.disasters import DISASTERS, detect as detect_disaster
+from app.disasters import DISASTERS
+from app.disasters import detect as detect_disaster
 from app.i18n.detect import detect
 from app.i18n.languages import LANGUAGES
 

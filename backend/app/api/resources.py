@@ -5,7 +5,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.agents import resource
-from app.api.common import row, rows
+from app.api.common import row
 from app.core import state
 from app.db import get_db
 from app.models import Depot, InventoryItem

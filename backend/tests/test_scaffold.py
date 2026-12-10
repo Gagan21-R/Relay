@@ -20,7 +20,7 @@ def test_openapi_docs_are_generated(client):
 
 
 def test_eight_languages_are_configured(client):
-    codes = {l["code"] for l in client.get("/api/languages").json()["languages"]}
+    codes = {lang["code"] for lang in client.get("/api/languages").json()["languages"]}
     assert {"en", "kn", "hi", "ml", "ta", "te", "mr", "bn"} <= codes
     assert script_of_char("ನ") == "kn" and script_of_char("ന") == "ml" and script_of_char("a") is None
     assert len(LANGUAGES) >= 8

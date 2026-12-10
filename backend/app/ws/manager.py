@@ -1,7 +1,7 @@
 """WebSocket hub for /ws/live: every agent and human action is pushed to connected dashboards as a typed event."""
 import asyncio
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 from fastapi import WebSocket
@@ -34,7 +34,7 @@ class LiveHub:
     def _envelope(kind: str, data: Any) -> dict:
         if kind not in EVENT_TYPES:
             raise ValueError(f"unknown event type {kind}")
-        return {"type": kind, "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "data": data}
+        return {"type": kind, "at": datetime.now(UTC).isoformat(timespec="seconds"), "data": data}
 
     async def broadcast(self, kind: str, data: Any) -> None:
         msg = json.dumps(self._envelope(kind, data), default=str, ensure_ascii=False)

@@ -74,17 +74,17 @@ export default function ScenarioControl() {
         <Panel title={<span className="flex items-center gap-2"><Zap size={18} aria-hidden />What if…?</span>} tone="bg-pink-400">
           <div className="grid gap-2 text-sm">
             {[
-              ["Close a road", <select key="r" className="input !py-1" value={ev.road} onChange={(e) => setEv({ ...ev, road: e.target.value })}>{roads.data?.map((r) => <option key={r.code} value={r.code}>{r.name} ({r.status})</option>)}</select>,
+              ["Close a road", <select key="r" aria-label="Close a road" className="input !py-1" value={ev.road} onChange={(e) => setEv({ ...ev, road: e.target.value })}>{roads.data?.map((r) => <option key={r.code} value={r.code}>{r.name} ({r.status})</option>)}</select>,
                 () => call("/api/sim/event", { type: "close_road", params: { road: ev.road } }, "Close road"), () => call("/api/sim/event", { type: "reopen_road", params: { road: ev.road } }, "Reopen road"), "reopen"],
-              ["Flood a shelter", <select key="s" className="input !py-1" value={ev.shelter} onChange={(e) => setEv({ ...ev, shelter: e.target.value })}>{shelters.data?.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select>,
+              ["Flood a shelter", <select key="s" aria-label="Flood a shelter" className="input !py-1" value={ev.shelter} onChange={(e) => setEv({ ...ev, shelter: e.target.value })}>{shelters.data?.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select>,
                 () => call("/api/sim/event", { type: "flood_shelter", params: { shelter_id: Number(ev.shelter) } }, "Flood shelter")],
-              ["Drop inventory 50%", <select key="d" className="input !py-1" value={ev.depot} onChange={(e) => setEv({ ...ev, depot: e.target.value })}>{depots.data?.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select>,
+              ["Drop inventory 50%", <select key="d" aria-label="Drop inventory 50%" className="input !py-1" value={ev.depot} onChange={(e) => setEv({ ...ev, depot: e.target.value })}>{depots.data?.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select>,
                 () => call("/api/sim/event", { type: "drop_inventory", params: { depot_id: Number(ev.depot), fraction: 0.5 } }, "Drop inventory")],
-              ["Cut internet", <select key="z" className="input !py-1" value={ev.zone} onChange={(e) => setEv({ ...ev, zone: e.target.value })}>{zones.data?.map((z) => <option key={z.code} value={z.code}>{z.name}{z.internet_down ? " (down)" : ""}</option>)}</select>,
+              ["Cut internet", <select key="z" aria-label="Cut internet" className="input !py-1" value={ev.zone} onChange={(e) => setEv({ ...ev, zone: e.target.value })}>{zones.data?.map((z) => <option key={z.code} value={z.code}>{z.name}{z.internet_down ? " (down)" : ""}</option>)}</select>,
                 () => call("/api/sim/event", { type: "cut_internet", params: { zone: ev.zone } }, "Cut internet"), () => call("/api/sim/event", { type: "restore_internet", params: { zone: ev.zone } }, "Restore internet"), "restore"],
-              ["Spike reports", <input key="n" className="input !py-1" type="number" min={1} max={20} value={ev.spike} onChange={(e) => setEv({ ...ev, spike: e.target.value })} />,
+              ["Spike reports", <input key="n" aria-label="Spike reports" className="input !py-1" type="number" min={1} max={20} value={ev.spike} onChange={(e) => setEv({ ...ev, spike: e.target.value })} />,
                 () => call("/api/sim/event", { type: "spike_reports", params: { count: Number(ev.spike) } }, "Spike reports")],
-              ["Silence a village", <select key="v" className="input !py-1" value={ev.silence} onChange={(e) => setEv({ ...ev, silence: e.target.value })}>{zones.data?.map((z) => <option key={z.code} value={z.code}>{z.name}</option>)}</select>,
+              ["Silence a village", <select key="v" aria-label="Silence a village" className="input !py-1" value={ev.silence} onChange={(e) => setEv({ ...ev, silence: e.target.value })}>{zones.data?.map((z) => <option key={z.code} value={z.code}>{z.name}</option>)}</select>,
                 () => call("/api/sim/event", { type: "silence_village", params: { zone: ev.silence } }, "Silence village")],
             ].map(([label, control, go, undo, undoLabel]: any) => (
               <div key={label} className="grid grid-cols-[130px_1fr_auto] items-center gap-2">

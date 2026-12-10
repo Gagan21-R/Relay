@@ -66,7 +66,7 @@ export default function FieldApp() {
       </div>
       <Panel title="New field report">
         <input className="mb-2 w-full input text-sm" value={team} onChange={(e) => setTeam(e.target.value)} aria-label="Team name" />
-        <textarea className="input !p-3 text-[15px]" rows={4} value={text} onChange={(e) => setText(e.target.value)} placeholder="What do you see? Any language. e.g. Napoklu camp: 240 people, water for 1 day" />
+        <textarea aria-label="Field report" className="input !p-3 text-[15px]" rows={4} value={text} onChange={(e) => setText(e.target.value)} placeholder="What do you see? Any language. e.g. Napoklu camp: 240 people, water for 1 day" />
         <div className="mt-2 flex flex-wrap items-center gap-2 text-sm">
           <button className="btn-ghost" onClick={gps}><LocateFixed size={14} aria-hidden />Use GPS</button>
           <select className="input !w-auto !py-1.5" aria-label="Or pick a zone"

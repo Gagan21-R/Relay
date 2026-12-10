@@ -123,7 +123,7 @@ def run_step(db: Session, n: int, who: str = "Duty officer") -> dict:
             phone = "+919845012350"  # Napoklu camp manager (synthetic)
             r = handle_inbound(db, phone, "ಹೌದು")
             db.refresh(d)
-            L += [f"RELAY → manager ({d.confirmation_language}): did you receive {', '.join(str(l['quantity']) + ' ' + l['resource_type'] for l in d.resource_lines)}?",
+            L += [f"RELAY → manager ({d.confirmation_language}): did you receive {', '.join(str(line['quantity']) + ' ' + line['resource_type'] for line in d.resource_lines)}?",
                   "Manager → RELAY: ಹೌದು (yes) — recorded as evidence, not as confirmation"]
             if d.status == "delivered":
                 coordination.confirm(db, d, Actor("duty_officer", who), "sms_reply", "recipient replied YES; officer reviewed")

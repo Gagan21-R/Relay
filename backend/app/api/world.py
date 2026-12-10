@@ -7,8 +7,7 @@ from sqlalchemy.orm import Session
 from app.api.common import get_or_404, row, rows
 from app.core import state
 from app.db import get_db
-from app.models import (Alert, AuditLog, Depot, Gazetteer, Incident, InventoryItem, Report, Road, Shelter, Signal, Source,
-                        Zone)
+from app.models import Alert, AuditLog, Depot, Gazetteer, Incident, InventoryItem, Report, Road, Shelter, Signal, Source, Zone
 from app.services import hazard
 from app.ws.manager import emit
 
@@ -174,6 +173,7 @@ def audit(actor_type: str | None = None, action: str | None = None, limit: int =
 def summary(db: Session = Depends(get_db)):
     """Headline numbers for the ticker and the landing page."""
     from sqlalchemy import func
+
     from app.models import Dispatch, Plan
     reports = db.scalars(select(Report)).all()
     incs = db.scalars(select(Incident)).all()

@@ -1,6 +1,6 @@
 """All RELAY tables (Section 3 of the build prompt, plus zones/roads/gazetteer/signals/recon/sms/sim state).
 Portable across PostgreSQL and SQLite: JSON columns, lat/lng floats (distances by haversine), no PostGIS functions."""
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from sqlalchemy import JSON, Boolean, DateTime, Float, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
@@ -9,7 +9,7 @@ from app.db import Base
 
 
 def utcnow() -> datetime:
-    return datetime.now(timezone.utc)
+    return datetime.now(UTC)
 
 
 class Source(Base):

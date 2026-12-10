@@ -110,7 +110,7 @@ function VoiceCall({ phone }: { phone: string }) {
         <label className="btn-ghost cursor-pointer"><Upload size={14} aria-hidden />Upload clip<input type="file" accept="audio/*" className="hidden" onChange={(e) => setBlob(e.target.files?.[0] ?? null)} /></label>
         {blob && <audio controls src={URL.createObjectURL(blob)} className="h-8" />}
       </div>
-      <textarea className="input" rows={2} value={transcript} onChange={(e) => setTranscript(e.target.value)} placeholder="Transcript (filled by speech recognition, or type it)" lang={lang} />
+      <textarea aria-label="Voice transcript" className="input" rows={2} value={transcript} onChange={(e) => setTranscript(e.target.value)} placeholder="Transcript (filled by speech recognition, or type it)" lang={lang} />
       <button className="btn-primary" onClick={submit} disabled={!transcript.trim() && !blob}>Send call to RELAY</button>
       {status && <p className="text-xs text-ink/70">{status}</p>}
     </div>

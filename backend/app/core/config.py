@@ -32,6 +32,16 @@ class Settings(BaseSettings):
 
     cors_origins: str = "http://localhost:5180,http://127.0.0.1:5180"
 
+    # Public intake (web form, SMS webhook, field app) is limited per client IP per minute. 0 turns the limit off.
+    intake_rate_limit_per_minute: int = 120
+    # Optional shared secret. When set, acting as a Duty Officer also needs a matching X-Officer-Token header.
+    officer_token: str = ""
+
+    @property
+    def weak_secrets(self) -> list[str]:
+        """Settings still on their published defaults; logged at startup, refused outside development."""
+        return ["PHONE_HASH_SALT"] if self.phone_hash_salt in ("", "change-me") else []
+
     @property
     def mock(self) -> bool:
         """Mock mode is on when asked for, or when there is no Gemini key to use."""

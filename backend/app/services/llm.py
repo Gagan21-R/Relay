@@ -99,7 +99,7 @@ def cosine(a: list[float], b: list[float]) -> float:
     if len(a) != len(b):
         return 0.0
     na, nb = math.sqrt(sum(x * x for x in a)), math.sqrt(sum(x * x for x in b))
-    return sum(x * y for x, y in zip(a, b)) / (na * nb) if na and nb else 0.0
+    return sum(x * y for x, y in zip(a, b, strict=False)) / (na * nb) if na and nb else 0.0
 
 
 _llm: LLM | None = None

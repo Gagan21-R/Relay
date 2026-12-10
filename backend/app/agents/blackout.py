@@ -15,7 +15,6 @@ from app.core import state
 from app.models import Depot, InventoryItem, ReconTask, Report, Shelter, Zone
 from app.services import alerts, hazard, routing
 from app.services import scoring as S
-from app.disasters import UNITS
 from app.ws.manager import emit
 
 AFFECTED_SHARE = 0.6           # share of a silent zone's population assumed to need help on the first visit

@@ -266,7 +266,7 @@ def _spec(loc, idx: int) -> dict:
     codes = [slug(p[0]) for p in places]
     island = "island" in tags
     zones = []
-    for (name, lat, lng, pop), code in zip(places, codes):
+    for (name, lat, lng, pop), code in zip(places, codes, strict=False):
         remote = 0.7 if ("remote" in tags or "island" in tags) else 0.3
         aliases = sorted({name.lower(), name.split(" (")[0].lower(), *(re.findall(r"\(([^)]+)\)", name.lower()))})
         zones.append((code, name.split(" (adjacent")[0], lat, lng, pop, max(0.3, min(3.0, pop / 60000)),
@@ -408,11 +408,13 @@ def _script(loc, idx: int, spec: dict) -> tuple[list, list, list]:
         key = f"S{s + 1}"
         t0 = 0.5 + s * 1.2
         lab = {"key": key, "real": True, "need": need, "people": n, "zone": zc[pi]}
-        rows.append((t0, "sms", f"{ph}{k:04d}", T[reg][need].format(place=place, n=n), zc[pi], lab)); k += 1
+        rows.append((t0, "sms", f"{ph}{k:04d}", T[reg][need].format(place=place, n=n), zc[pi], lab))
+        k += 1
         rows.append((t0 + 0.3, "social_feed", "@local_updates", f"{FLAVOUR[dis]}: " + T["en"][need].format(place=place, n=n), zc[pi], lab))
         if s < 2 or diff == "advanced":
             alt = ROMANIZED.get(reg) or ("hi" if reg != "hi" else "hi_rom")
-            rows.append((t0 + 0.6, "sms", f"{ph}{k:04d}", T[alt][need].format(place=place, n=n), zc[pi], lab)); k += 1
+            rows.append((t0 + 0.6, "sms", f"{ph}{k:04d}", T[alt][need].format(place=place, n=n), zc[pi], lab))
+            k += 1
         if s == 0:
             rows.append((t0 + 1.4, "field_app", "ndrf", f"Field team at {place}: confirmed {n} people need {need}. {FLAVOUR[dis]}.", zc[pi], lab))
     rows.append((2.4, "social_feed", "@viral_news_fwd", RUMOUR[dis].format(place=zn[0]), zc[0],

@@ -113,7 +113,7 @@ export default function Plans() {
             <Panel title={<span className="flex items-center gap-2"><Stamp size={18} aria-hidden />Decision</span>} tone="bg-pink-400" section="plans.decision">
               <div className="grid gap-2">
                 <input className="input" value={who} onChange={(e) => setWho(e.target.value)} aria-label="Approver name" />
-                <textarea className="input" rows={2} value={comment} onChange={(e) => setComment(e.target.value)} placeholder="Comment (kept in the audit log)" />
+                <textarea aria-label="Decision comment" className="input" rows={2} value={comment} onChange={(e) => setComment(e.target.value)} placeholder="Comment (kept in the audit log)" />
                 <div className="flex flex-wrap gap-2">
                   {edited ? (
                     <button className="btn-primary" disabled={busy} onClick={() => call(`/api/plans/${pending.id}/edit`, { approver_name: who, comment, remove_lines: remove, quantities: qty }, "Edited: new version awaits approval")}><Pencil size={15} aria-hidden />Save edits as v{pending.version + 1}</button>

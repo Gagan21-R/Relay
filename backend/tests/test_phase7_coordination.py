@@ -1,7 +1,6 @@
 """Phase 7: allocation plan, approval gate, dispatch + stock, delivery confirmation (SMS YES in Kannada), audit."""
 from app.db import SessionLocal
-from app.models import Dispatch, InventoryItem, Source
-from app.sim.seed_sources import source_key_map
+from app.models import Dispatch, InventoryItem
 
 
 def _pending(client):

@@ -7,8 +7,7 @@ from sqlalchemy.orm import Session
 
 from app.core import state
 from app.i18n.languages import LANGUAGES, script_of_char
-from app.i18n.templates import TEMPLATE_LANGS
-from app.i18n.templates import rumour_text
+from app.i18n.templates import TEMPLATE_LANGS, rumour_text
 from app.models import Gazetteer, Incident, Report, Source
 from app.services import alerts
 

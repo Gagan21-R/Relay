@@ -621,7 +621,7 @@ def _recipient(db: Session, d: Dispatch) -> tuple[str | None, str]:
 
 
 def _items_text(d: Dispatch) -> str:
-    return ", ".join(f"{l['quantity']} {l['resource_type'].replace('_', ' ')}" for l in d.resource_lines)
+    return ", ".join(f"{line['quantity']} {line['resource_type'].replace('_', ' ')}" for line in d.resource_lines)
 
 
 def record_recipient_yes(db: Session, d: Dispatch, how: str) -> None:

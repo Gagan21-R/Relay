@@ -35,7 +35,7 @@ npm run dev                                             # http://localhost:5180 
 
 | Command | What it does |
 |---|---|
-| `make test` | backend `pytest` (104 tests) + frontend `vitest` (5) |
+| `make test` | backend `pytest` (117 tests) + frontend `vitest` (16), also run by GitHub Actions CI with `ruff` lint |
 | `make seed` | reset the database and replay the Kodagu scenario to T+12 h |
 | `make eval` | run the full evaluation (~5 min), write `backend/eval/results.json` |
 | `python -m alembic upgrade head` | apply migrations (`cc50a87e03ed` initial, `e2a1` enhancement) |

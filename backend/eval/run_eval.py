@@ -26,12 +26,12 @@ from sqlalchemy import select  # noqa: E402
 from app.agents import coordination, resource  # noqa: E402
 from app.channels import ingest  # noqa: E402
 from app.core import state  # noqa: E402
+from app.core.roles import Actor  # noqa: E402
 from app.db import Base, SessionLocal, engine  # noqa: E402
-from app.models import Dispatch, Incident, InventoryItem, Plan, Report, Shelter, Zone  # noqa: E402
+from app.models import Dispatch, Incident, InventoryItem, Report, Shelter, Zone  # noqa: E402
 from app.sim import engine as sim  # noqa: E402
 from app.sim import kodagu_reports as KR  # noqa: E402
 from app.sim.seed import load_world  # noqa: E402
-from app.core.roles import Actor  # noqa: E402
 from app.ws.manager import mute  # noqa: E402
 from eval import extended as X  # noqa: E402
 from eval import heldout  # noqa: E402
@@ -77,7 +77,7 @@ def run_set(db, reports: list, label: str) -> dict:
             fn += same_t and not same_p
         return pr(tp, fp, fn)
     langs = sorted({r.original_language for r in reps.values() if r.original_language})
-    dup = {"overall": pair_scores(), "per_language": {l: pair_scores(l) for l in langs}}
+    dup = {"overall": pair_scores(), "per_language": {lang: pair_scores(lang) for lang in langs}}
 
     # --- extraction ---
     zones = {z.id: z.code for z in db.scalars(select(Zone))}
@@ -97,8 +97,8 @@ def run_set(db, reports: list, label: str) -> dict:
         return {"accuracy": round(sum(vals) / len(vals), 3) if vals else None, "n": len(vals)}
     extraction = {"overall": {f: acc(f) for f in ("zone", "need", "people")},
                   "per_input_type": {t: {f: acc(f, script=t) for f in ("zone", "need", "people")} for t in ("native", "romanized", "mixed")},
-                  "per_language": {l: {f: acc(f, l) for f in ("zone", "need", "people", "translated")} for l in langs}}
-    coverage = {l: acc("translated", l) for l in langs}
+                  "per_language": {lang: {f: acc(f, lang) for f in ("zone", "need", "people", "translated")} for lang in langs}}
+    coverage = {lang: acc("translated", lang) for lang in langs}
 
     # --- fake / true (incident level: majority truth of its reports) ---
     cm = {"tp": 0, "fp": 0, "tn": 0, "fn": 0}   # positive = FAKE
@@ -128,7 +128,7 @@ def ops_metrics(db) -> dict:
     traced = sum(1 for a in lines if a["evidence"].get("reports") or a["evidence"].get("forecast"))
     # shortage detection on injected shortages: set one item per shelter to ~10 h of stock
     injected = []
-    for s, rt in zip(db.scalars(select(Shelter)).all(), ["food_kits", "water_litres", "medical_kits", "water_litres", "food_kits", "water_litres"]):
+    for s, rt in zip(db.scalars(select(Shelter)).all(), ["food_kits", "water_litres", "medical_kits", "water_litres", "food_kits", "water_litres"], strict=False):
         burn = {b["resource_type"]: b for b in resource.shelter_burn(db, s)}
         if rt in burn and burn[rt]["rate_per_h"] > 0:
             i = db.scalar(select(InventoryItem).where(InventoryItem.location_type == "shelter", InventoryItem.location_id == s.id, InventoryItem.resource_type == rt))
@@ -217,8 +217,8 @@ if __name__ == "__main__":
         f = s["fake_detection"]
         print(f"\n[{name}] {s['reports']} reports, languages {', '.join(s['languages'])}")
         print(f"  duplicates  P {_fmt(d['precision'])}  R {_fmt(d['recall'])}  F1 {_fmt(d['f1'])}")
-        for l, v in s["duplicates"]["per_language"].items():
-            print(f"    {l:3s} P {_fmt(v['precision'])}  R {_fmt(v['recall'])}")
+        for lang, v in s["duplicates"]["per_language"].items():
+            print(f"    {lang:3s} P {_fmt(v['precision'])}  R {_fmt(v['recall'])}")
         print(f"  extraction  zone {_fmt(e['zone']['accuracy'])}  need {_fmt(e['need']['accuracy'])}  people {_fmt(e['people']['accuracy'])}")
         print(f"  fake/true   {s['fake_true_confusion']}  P {_fmt(f['precision'])}  R {_fmt(f['recall'])}")
     o = r["operations"]

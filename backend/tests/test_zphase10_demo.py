@@ -19,14 +19,14 @@ def _run_demo(client):
 def test_run_demo_completes_all_12_steps_and_can_rerun(client):
     for _ in range(2):   # reset and re-run
         s = _run_demo(client)
-        assert any("kn" in l for l in s[1]["lines"])
+        assert any("kn" in line for line in s[1]["lines"])
         assert "grouped" in " ".join(s[2]["lines"])
         assert "ಹಾರಂಗಿ" in " ".join(s[3]["lines"])
         assert "runs out" in " ".join(s[5]["lines"])
         assert "approved" in s[7]["lines"][0]
         assert "confirmed" in " ".join(s[9]["lines"]) and "ಹೌದು" in " ".join(s[9]["lines"])
-        assert "could not get out" in s[10]["lines"][0] and any("Blackout alert" in l for l in s[10]["lines"])
-        assert "inaccessible" in " ".join(s[11]["lines"]) and any("awaits approval" in l for l in s[11]["lines"])
+        assert "could not get out" in s[10]["lines"][0] and any("Blackout alert" in line for line in s[10]["lines"])
+        assert "inaccessible" in " ".join(s[11]["lines"]) and any("awaits approval" in line for line in s[11]["lines"])
         assert "resolved" in " ".join(s[12]["lines"])
 
 

@@ -103,7 +103,7 @@ def seed(reset: bool = False, replay_until: float | None = 12.0, scenario: str =
         try:
             load_world(db)
             db.commit()
-            from app.sim import engine as sim_engine          # the engine needs the pipeline; imported late
+            from app.sim import engine as sim_engine  # the engine needs the pipeline; imported late
             sim_engine.start_scenario(db, scenario, replay_until=replay_until)
             db.commit()
         finally:

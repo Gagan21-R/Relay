@@ -205,7 +205,7 @@ ROMAN_CUES["lus"] = {"mi", "an", "rawh", "tui", "chaw", "kan", "mamawh", "leh", 
 ROMAN_CUES["kha"] = {"ha", "ki", "ngut", "la", "ym", "ka", "bad", "donkam", "ja", "bam", "ïarap", "kloi", "um", "dih", "jaka", "sah",
                      "phah", "pat", "kem", "bynta", "duh", "ïing", "shah", "ai"}
 
-YES |= {"হয়", "হয়", "ହଁ", "હા", "ਹਾਂ", "हजुर", "aw", "hooid"}
+YES |= {"হয়", "ହଁ", "હા", "ਹਾਂ", "हजुर", "aw", "hooid"}
 NO |= {"নহয়", "ନା", "ના", "ਨਹੀਂ", "होइन", "aih", "em"}
 
 # Devanagari / Bengali-script disambiguation markers (used by detect.py)

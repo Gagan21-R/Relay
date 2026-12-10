@@ -1,7 +1,7 @@
 """SMS provider interface. The built-in mock records outgoing messages (the Phone Simulator reads them); real
 providers (Twilio, Exotel, MSG91) implement the same `send`. Inbound webhooks are parsed by `parse_inbound`."""
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Protocol
 
 from app.core.config import get_settings
@@ -13,7 +13,7 @@ class OutboundSms:
     body: str
     provider: str
     ref: str
-    sent_at: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat(timespec="seconds"))
+    sent_at: str = field(default_factory=lambda: datetime.now(UTC).isoformat(timespec="seconds"))
 
 
 class SmsProvider(Protocol):

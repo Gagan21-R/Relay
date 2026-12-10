@@ -111,7 +111,7 @@ export default function Resources() {
                     stale: not counted for {d.inventory[0].age_h} h
                     {d.inventory.filter((i: any) => i.stale).slice(0, 2).map((i: any) => (
                       <div key={i.id} className="mt-1 flex gap-1">
-                        <input className="input !py-0.5 !text-xs" placeholder={`${nice(i.resource_type)} count`} value={count[i.id] ?? ""} onChange={(e) => setCount({ ...count, [i.id]: e.target.value })} />
+                        <input aria-label={`${nice(i.resource_type)} count`} className="input !py-0.5 !text-xs" placeholder={`${nice(i.resource_type)} count`} value={count[i.id] ?? ""} onChange={(e) => setCount({ ...count, [i.id]: e.target.value })} />
                         <button className="btn-ghost !px-1.5 !py-0.5 !text-[11px]" onClick={() => recount(i.id)}>Recount</button>
                       </div>
                     ))}

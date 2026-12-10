@@ -9,10 +9,10 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core import state
+from app.disasters import UNITS
 from app.models import Depot, Incident, InventoryItem, Shelter, Zone
 from app.services import alerts, routing
 from app.services import scoring as S
-from app.disasters import UNITS
 
 NEED_TO_RESOURCES = {  # what one incident of each need asks for, per person affected (min 1 person)
     "food": {"food_kits": 1.0},

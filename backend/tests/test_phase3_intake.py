@@ -1,5 +1,6 @@
 """Phase 3: Intake agent and channels (native, romanized and code-mixed; clarification loop; voice; field; feeds)."""
 import pytest
+from pydantic import ValidationError
 
 from app.agents import intake
 from app.agents.intake import ExtractedReport, rule_extract, structured_sms
@@ -54,7 +55,7 @@ def test_rumour_signals_in_several_languages():
 
 
 def test_llm_output_is_schema_validated():
-    with pytest.raises(Exception):
+    with pytest.raises(ValidationError):
         ExtractedReport.model_validate({"language": "xx", "script": "native"})
     ok = ExtractedReport.model_validate({"language": "kn", "script": "romanized", "need_types": ["food"], "people_count": 3})
     assert ok.need_types == ["food"]

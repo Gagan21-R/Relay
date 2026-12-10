@@ -30,8 +30,8 @@ def area_languages(db: Session, zone: Zone | None) -> list[str]:
     if zone:
         from app.models import Report
         q = q.where(Source.id.in_(select(Report.source_id).where(Report.zone_id == zone.id)))
-    langs |= {l for l in db.scalars(q) if l}
-    return sorted(langs | {"en"}, key=lambda l: (l != "en", LANGUAGES.get(l, {}).get("priority", 9), l))
+    langs |= {lang for lang in db.scalars(q) if lang}
+    return sorted(langs | {"en"}, key=lambda lang: (lang != "en", LANGUAGES.get(lang, {}).get("priority", 9), lang))
 
 
 def _render(template_id: str, lang: str, facts: dict) -> tuple[str, str]:

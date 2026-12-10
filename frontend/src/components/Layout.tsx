@@ -139,6 +139,7 @@ export default function Layout() {
         )}
       </AnimatePresence>
       <div className="flex min-w-0 flex-1 flex-col">
+        <a href="#main" className="skip-link">Skip to main content</a>
         <header className="sticky top-0 z-[1000] border-b-2 border-ink bg-white">
           <Ticker />
           <div className="flex flex-wrap items-center gap-2 px-4 py-2">
@@ -154,7 +155,7 @@ export default function Layout() {
             </div>
           </div>
         </header>
-        <main className="relative min-w-0 flex-1 overflow-x-clip p-4 sm:p-6">
+        <main id="main" tabIndex={-1} className="relative min-w-0 flex-1 overflow-x-clip p-4 sm:p-6 focus:outline-none">
           <motion.div key={loc.pathname} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: [0.2, 0.9, 0.25, 1] }}>
             <Outlet />
           </motion.div>

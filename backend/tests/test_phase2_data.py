@@ -31,7 +31,7 @@ def test_reports_span_scripts_and_romanized_variants():
 
 
 def test_scenario_has_duplicates_rumours_vague_life_safety_and_silent_village():
-    from eval.ground_truth import KODAGU   # labels live with the evaluation, not in the scenario module
+    from eval.ground_truth import KODAGU  # labels live with the evaluation, not in the scenario module
     truth = [KODAGU[(r[0], r[3])] for r in KR.REPORTS]
     keys = [t["key"] for t in truth]
     assert keys.count("B") >= 4 and keys.count("A") >= 4                        # cross-language duplicates

@@ -13,9 +13,8 @@ from app.channels import ingest, voice
 from app.channels.adapters import ADAPTERS
 from app.channels.sms import parse_inbound
 from app.channels.sms_flow import handle_inbound
-from app.core import state
 from app.db import get_db
-from app.models import Report, SmsMessage, Source, Zone
+from app.models import Report, SmsMessage
 from app.ws.manager import emit
 
 router = APIRouter(prefix="/api/intake", tags=["intake"])
@@ -29,10 +28,10 @@ def _report_out(db: Session, r: Report) -> dict:
 
 class WebReport(BaseModel):
     text: str = Field(min_length=2, max_length=2000)
-    name: str | None = None
-    phone: str | None = None
-    lat: float | None = None
-    lng: float | None = None
+    name: str | None = Field(None, max_length=120)
+    phone: str | None = Field(None, max_length=32)
+    lat: float | None = Field(None, ge=-90, le=90)
+    lng: float | None = Field(None, ge=-180, le=180)
 
 
 @router.post("/web")
@@ -82,8 +81,8 @@ async def intake_voice(request: Request, db: Session = Depends(get_db)):
     lang = request.query_params.get("lang")
     if form.get("RecordingUrl") or form.get("TranscriptionText"):
         text, _ = voice.transcribe(None, lang or "en", form.get("TranscriptionText"))
-        out = handle_inbound(db, form.get("From", "+910000000000"), text or "[voice message, no transcript]", channel="voice",
-                             audio_url=form.get("RecordingUrl"))
+        handle_inbound(db, form.get("From", "+910000000000"), text or "[voice message, no transcript]", channel="voice",
+                       audio_url=form.get("RecordingUrl"))
         db.commit()
         return Response(voice.done_twiml(lang or "en"), media_type="application/xml")
     if form.get("Digits"):
@@ -113,11 +112,11 @@ async def voice_simulate(phone: str = Form(...), language: str = Form("kn"), tra
 class FieldReport(BaseModel):
     client_id: str = Field(min_length=4, max_length=64)        # idempotency key from the device queue
     text: str = Field(min_length=2, max_length=2000)
-    team: str = "Field team"
-    lat: float | None = None
-    lng: float | None = None
+    team: str = Field("Field team", max_length=120)
+    lat: float | None = Field(None, ge=-90, le=90)
+    lng: float | None = Field(None, ge=-180, le=180)
     captured_sim_time: float | None = None
-    captured_at: str | None = None
+    captured_at: str | None = Field(None, max_length=64)
     queued_offline: bool = False
 
 

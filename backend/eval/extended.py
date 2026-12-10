@@ -34,7 +34,7 @@ def probe_eval() -> dict:
         return out
     langs = sorted({r["lang"] for r in rows})
     return {"overall": agg(rows),
-            "per_language": {l: {**agg([r for r in rows if r["lang"] == l]), "support": LANGUAGES[l]["support"]} for l in langs},
+            "per_language": {lang: {**agg([r for r in rows if r["lang"] == lang]), "support": LANGUAGES[lang]["support"]} for lang in langs},
             "per_input_type": {t: agg([r for r in rows if r["type"] == t]) for t in ("native", "romanized", "mixed")},
             "errors": [{"lang": r["lang"], "type": r["type"], "text": r["text"], "got": r["got"]} for r in rows
                        if not (r["lang_ok"] and r["need_ok"] and r["people_ok"] is not False)],

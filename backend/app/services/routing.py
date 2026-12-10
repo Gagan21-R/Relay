@@ -28,7 +28,7 @@ OFFICIAL_SOURCES = {"official", "sensor", "field_team", "operator", "seed"}
 
 
 def road_km(r: Road) -> float:
-    return sum(geo.haversine_m(*a, *b) for a, b in zip(r.points, r.points[1:])) / 1000
+    return sum(geo.haversine_m(*a, *b) for a, b in zip(r.points, r.points[1:], strict=False)) / 1000
 
 
 def road_condition(db: Session, r: Road) -> dict:
